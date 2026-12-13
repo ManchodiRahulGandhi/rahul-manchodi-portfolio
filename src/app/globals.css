@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #020617;
+  --bg-surface: #0f172a;
+  --bg-surface-muted: #1e293b;
+  --bg-nav: rgba(2, 6, 23, 0.88);
+  --border-subtle: #1e293b;
+  --border-hover: #3b82f6;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --accent-soft: rgba(37, 99, 235, 0.16);
+  --accent-soft-border: rgba(59, 130, 246, 0.35);
+  --accent-text: #60a5fa;
+  --accent-contrast: #ffffff;
+  --hero-glow-from: rgba(37, 99, 235, 0.24);
+  --hero-glow-to: rgba(14, 165, 233, 0.16);
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-hover: var(--border-hover);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-soft-border);
+  --color-accent-ink: var(--accent-text);
+  --color-accent-contrast: var(--accent-contrast);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family:
+      "Inter",
+      "Segoe UI",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    @apply antialiased transition-colors duration-200;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+  }
+}
+
+.section-container {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.card-surface {
+  @apply rounded-2xl border border-border-subtle bg-surface shadow-sm transition-all duration-200;
+}
+
+.card-surface-hover {
+  @apply hover:border-border-hover hover:shadow-md;
+}
