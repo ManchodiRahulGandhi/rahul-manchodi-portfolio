@@ -140,7 +140,7 @@ export const SITE_CONFIG = {
   title: "Rahul Manchodi | React Native & Frontend Developer",
   description:
     "Portfolio of Rahul Manchodi — React Native, React.js, Next.js, and TypeScript Developer building high-performance mobile and web applications.",
-  copyrightName: "Rahul Manchodi",
+  copyrightName: "Rahul Gandhi Manchodi",
   keywords: [
     "Rahul Manchodi",
     "Rahul Gandhi Manchodi",

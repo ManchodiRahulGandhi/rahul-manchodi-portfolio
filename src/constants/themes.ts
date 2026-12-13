@@ -37,7 +37,7 @@ export interface PortfolioTheme {
 
 export const THEME_STORAGE_KEY = "portfolio-theme-id";
 export const THEME_TOKENS_STORAGE_KEY = "portfolio-theme-tokens";
-export const DEFAULT_THEME_ID = "cyber-slate";
+export const DEFAULT_THEME_ID = "crimson-nitro";
 
 export const THEMES: PortfolioTheme[] = [
   {
@@ -168,6 +168,58 @@ export const THEMES: PortfolioTheme[] = [
       accentContrast: "#ffffff",
       heroGlowFrom: "rgba(6, 182, 212, 0.24)",
       heroGlowTo: "rgba(99, 102, 241, 0.16)",
+    },
+  },
+  {
+    id: "crimson-nitro",
+    name: "Crimson Nitro",
+    mode: "dark",
+    description: "Deep midnight navy with fiery crimson & indigo glow",
+    preview: ["#131727", "#1c2135", "#e0342b"],
+    colors: {
+      bgPage: "#131727",
+      bgSurface: "#1c2135",
+      bgSurfaceMuted: "#252b42",
+      bgNav: "rgba(19, 23, 39, 0.9)",
+      borderSubtle: "#2b324b",
+      borderHover: "#e0342b",
+      textPrimary: "#f8fafc",
+      textSecondary: "#cbd5e1",
+      textMuted: "#8e98b3",
+      accent: "#dc2e25",
+      accentHover: "#ef4444",
+      accentSoft: "rgba(224, 52, 43, 0.16)",
+      accentSoftBorder: "rgba(239, 68, 68, 0.4)",
+      accentText: "#f87171",
+      accentContrast: "#ffffff",
+      heroGlowFrom: "rgba(224, 52, 43, 0.28)",
+      heroGlowTo: "rgba(99, 102, 241, 0.2)",
+    },
+  },
+  {
+    id: "cinema-amber",
+    name: "Cinema Amber",
+    mode: "dark",
+    description: "Theater obsidian with Hollywood amber & teal grade",
+    preview: ["#0a0908", "#141210", "#f59e0b"],
+    colors: {
+      bgPage: "#0a0908",
+      bgSurface: "#141210",
+      bgSurfaceMuted: "#201c18",
+      bgNav: "rgba(10, 9, 8, 0.9)",
+      borderSubtle: "#2a241e",
+      borderHover: "#f59e0b",
+      textPrimary: "#faf7f2",
+      textSecondary: "#e7dfd3",
+      textMuted: "#a89b8c",
+      accent: "#d97706",
+      accentHover: "#f59e0b",
+      accentSoft: "rgba(245, 158, 11, 0.16)",
+      accentSoftBorder: "rgba(251, 191, 36, 0.38)",
+      accentText: "#fbbf24",
+      accentContrast: "#0a0908",
+      heroGlowFrom: "rgba(245, 158, 11, 0.24)",
+      heroGlowTo: "rgba(20, 184, 166, 0.15)",
     },
   },
   {

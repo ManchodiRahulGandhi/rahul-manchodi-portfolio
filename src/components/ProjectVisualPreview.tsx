@@ -39,7 +39,7 @@ export default function ProjectVisualPreview({
               <div className="h-2.5 w-full rounded bg-accent-soft" />
               <div className="h-1.5 w-4/5 rounded bg-surface-muted" />
               <div className="h-1.5 w-2/3 rounded bg-surface-muted" />
-              <div className="h-3 w-full rounded bg-emerald-500/80" />
+              <div className="h-3 w-full rounded bg-accent" />
             </div>
           </div>
         </div>
