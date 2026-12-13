@@ -127,6 +127,9 @@ export function getSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
   }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
@@ -622,6 +625,7 @@ export const PROJECTS: ProjectItem[] = [
         "100% statically prerendered Next.js 15 site with clean social sharing metadata and full open-source code on GitHub.",
     },
     links: {
+      live: "https://rahul-manchodi-portfolio.vercel.app",
       github:
         "https://github.com/ManchodiRahulGandhi/rahul-manchodi-portfolio",
     },
