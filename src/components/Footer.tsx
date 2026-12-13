@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { PROFILE, SITE_CONFIG } from "@/constants/portfolio";
 
 export default function Footer() {
@@ -37,14 +37,6 @@ export default function Footer() {
             className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink-primary"
           >
             <Mail className="h-4 w-4" />
-          </a>
-          <a
-            href="#"
-            aria-label="Back to top"
-            className="inline-flex items-center gap-1 rounded-lg border border-border-subtle px-2.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink-primary"
-          >
-            <ArrowUp className="h-3.5 w-3.5" />
-            <span>Top</span>
           </a>
         </div>
       </div>

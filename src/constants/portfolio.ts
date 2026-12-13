@@ -8,6 +8,12 @@
 
 export type ProjectCategory = "All" | "Mobile" | "Web";
 
+export type ProjectVisualType =
+  | "mobile-dual"
+  | "analytics-grid"
+  | "video-stream"
+  | "nextjs-portfolio";
+
 export type SkillIconKey =
   | "globe"
   | "smartphone"
@@ -39,12 +45,14 @@ export interface SkillCategory {
   title: string;
   icon: SkillIconKey;
   description: string;
+  coreSkills: string[];
   skills: string[];
 }
 
 export interface ExperienceRole {
   title: string;
   period: string;
+  badge?: string;
   highlights: string[];
 }
 
@@ -54,8 +62,19 @@ export interface ExperienceItem {
   location: string;
   totalPeriod: string;
   isCurrent?: boolean;
-  roles: ExperienceRole[];
   tags: string[];
+  roles: ExperienceRole[];
+}
+
+export interface ProjectCaseStudy {
+  challenge: string;
+  architecture: string[];
+  outcome: string;
+}
+
+export interface PlayStoreLink {
+  label: string;
+  url: string;
 }
 
 export interface ProjectItem {
@@ -63,15 +82,17 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   category: Exclude<ProjectCategory, "All">;
+  visualType: ProjectVisualType;
   platform: string;
   impactBadge: string;
   summary: string;
   highlights: string[];
   techStack: string[];
+  caseStudy: ProjectCaseStudy;
   links?: {
     live?: string;
     github?: string;
-    playStore?: string;
+    playStoreApps?: PlayStoreLink[];
   };
 }
 
@@ -84,28 +105,70 @@ export interface EducationItem {
   period: string;
 }
 
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  period: string;
+  summary: string;
+}
+
+export interface WorkbenchTab {
+  id: "mobile" | "web" | "stack";
+  label: string;
+  badge: string;
+  title: string;
+  fileName: string;
+  metrics: { label: string; value: string }[];
+  codeLines: string[];
+}
+
+export function getSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 export const SITE_CONFIG = {
   title: "Rahul Manchodi | React Native & Frontend Developer",
   description:
     "Portfolio of Rahul Manchodi — React Native, React.js, Next.js, and TypeScript Developer building high-performance mobile and web applications.",
   copyrightName: "Rahul Manchodi",
+  keywords: [
+    "Rahul Manchodi",
+    "Rahul Gandhi Manchodi",
+    "React Native Developer",
+    "Frontend Developer",
+    "React.js Developer",
+    "Next.js Developer",
+    "TypeScript Developer",
+    "Hyderabad Software Engineer",
+  ],
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Skills", href: "/skills" },
+  { label: "Experience", href: "/experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Education", href: "/education" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const PROFILE = {
   name: "Rahul Manchodi",
+  fullName: "Rahul Gandhi Manchodi",
   initials: "RM",
+  avatarUrl: "/images/profile.jpg",
   role: "React Native & Frontend Developer",
   subRoles: ["React Native CLI", "React.js & Next.js", "TypeScript"],
-  availabilityText: "Open to Frontend & React Native Opportunities",
+  availabilityText: "Open to Frontend & React Native Roles",
+  noticePeriod: "2 Months Notice",
   isAvailable: true,
   location: "Hyderabad, India",
   email: "rahulmanchodi08@gmail.com",
@@ -125,10 +188,73 @@ export const PROFILE = {
   socials: {
     github: "https://github.com/ManchodiRahulGandhi",
     githubHandle: "github.com/ManchodiRahulGandhi",
-    linkedin: "https://linkedin.com/in/rahulManchodi",
-    linkedinHandle: "linkedin.com/in/rahulManchodi",
+    linkedin: "https://www.linkedin.com/in/rahulmanchodi",
+    linkedinHandle: "linkedin.com/in/rahulmanchodi",
   },
 } as const;
+
+export const WORKBENCH_TABS: WorkbenchTab[] = [
+  {
+    id: "mobile",
+    label: "Mobile Apps",
+    badge: "Android · iOS Prod",
+    title: "Home Services Platform: Live Maps, ETA & Firestore Chat",
+    fileName: "BookingLiveTrip.ts",
+    metrics: [
+      { label: "Navigation", value: "Maps + ETA" },
+      { label: "Live Chat", value: "Firestore" },
+      { label: "Play Store", value: "3 Live Apps" },
+    ],
+    codeLines: [
+      "const trip = usePartnerLiveLocation({",
+      "  bookingId, status: BOOKING_STATUS.TRIP_STARTED,",
+      "  routeMap: { partnerGps, customerPin },",
+      "  customerView: { etaMinutes, distanceKm },",
+      "  chat: firestoreBookingThread(bookingId),",
+      "});",
+    ],
+  },
+  {
+    id: "web",
+    label: "Web Scale",
+    badge: "50,000+ Rows",
+    title: "Streaming Analytics & Virtualized Grid",
+    fileName: "WorkforceGrid.tsx",
+    metrics: [
+      { label: "Dataset Size", value: "50,000+" },
+      { label: "UI Blocking", value: "0 ms lag" },
+      { label: "Web Stack", value: "React 18 + TS" },
+    ],
+    codeLines: [
+      "const { rows, isStreaming } = useStreamedRows({",
+      "  endpoint: '/api/workforce/forecast',",
+      "  chunkSize: 500,",
+      "  virtualizer: { overscan: 12 },",
+      "  store: reduxToolkitSlice,",
+      "});",
+    ],
+  },
+  {
+    id: "stack",
+    label: "Tech Stack",
+    badge: "Production",
+    title: "End-to-End Frontend & Mobile Profile",
+    fileName: "engineer.config.ts",
+    metrics: [
+      { label: "Experience", value: "~2 Years" },
+      { label: "Core UI", value: "RN · Next.js" },
+      { label: "APIs", value: "GraphQL · REST" },
+    ],
+    codeLines: [
+      "export const profile = {",
+      "  role: 'System Engineer',",
+      "  mobile: ['React Native CLI', 'Firebase', 'Maps'],",
+      "  web: ['React.js', 'Next.js (SSR)', 'TypeScript'],",
+      "  state: ['Redux Toolkit', 'Apollo Client'],",
+      "} as const;",
+    ],
+  },
+];
 
 export const HIGHLIGHTS: HighlightStat[] = [
   {
@@ -137,9 +263,9 @@ export const HIGHLIGHTS: HighlightStat[] = [
     detail: "Mobile & Web Engineering",
   },
   {
-    value: "2+ Apps",
-    label: "Google Play Releases",
-    detail: "End-to-end AAB builds & updates",
+    value: "3 Apps",
+    label: "Live on Google Play",
+    detail: "Android & iOS production builds",
   },
   {
     value: "50,000+",
@@ -181,6 +307,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     icon: "globe",
     description:
       "Modern, responsive web applications with SSR, modular design systems, and strong type safety.",
+    coreSkills: ["React.js", "Next.js (SSR)", "TypeScript", "Tailwind CSS"],
     skills: [
       "React.js",
       "Next.js (SSR)",
@@ -199,6 +326,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     icon: "smartphone",
     description:
       "Cross-platform React Native apps with native integrations, notifications, maps, and store publishing.",
+    coreSkills: [
+      "React Native CLI",
+      "Firebase Auth",
+      "Firebase Cloud Messaging (FCM)",
+      "Google Maps",
+    ],
     skills: [
       "React Native CLI",
       "NativeWind",
@@ -217,6 +350,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     icon: "layers",
     description:
       "Predictable state architecture, GraphQL/REST integrations, and smooth rendering at scale.",
+    coreSkills: ["Redux Toolkit", "GraphQL", "Apollo Client", "REST APIs"],
     skills: [
       "Redux Toolkit",
       "GraphQL",
@@ -234,6 +368,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     icon: "database",
     description:
       "Working knowledge of server-side APIs and relational/NoSQL data modeling.",
+    coreSkills: ["Java", "Spring Boot", "PostgreSQL"],
     skills: [
       "Java",
       "Spring Boot",
@@ -250,6 +385,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     icon: "wrench",
     description:
       "Daily development workflow, API testing, Android builds, and production store rollouts.",
+    coreSkills: ["Git", "GitHub", "Google Play Console (AAB)"],
     skills: [
       "Git",
       "GitHub",
@@ -282,17 +418,18 @@ export const EXPERIENCES: ExperienceItem[] = [
       {
         title: "System Engineer",
         period: "Jun 2026 – Present",
+        badge: "Promoted",
         highlights: [
-          "Develop and maintain production React Native & TypeScript mobile applications, owning core business workflows, reusable component architecture, and Redux Toolkit state management.",
-          "Integrate GraphQL (Apollo Client) and REST APIs, real-time chat, Google Maps location services, and Firebase/Notifee push notifications across customer and service partner apps.",
-          "Manage Android production builds (AAB), app performance tuning, Google Play Store deployments, and ongoing release updates.",
+          "Develop and maintain production React Native & TypeScript mobile apps (Customer & Service Partner), owning RFQ bidding, site-visit workflows, price negotiations, and Redux Toolkit state.",
+          "Integrated Google Maps live location tracking with customer ETA & distance estimates, Firebase Firestore real-time chat, GraphQL (Apollo Client) APIs, and Firebase/Notifee push notifications.",
+          "Manage Android production builds (AAB), before/after completion proof & warranty workflows, Google Play Store deployments, and ongoing release updates.",
         ],
       },
       {
         title: "Software Engineer Trainee",
         period: "Mar 2025 – May 2026",
         highlights: [
-          "Developed a high-performance React Native short-video sharing app with HLS (M3U8) streaming, Firebase OTP authentication, deep linking, and FCM push notifications.",
+          "Developed a high-performance React Native short-video sharing app with HLS (M3U8) streaming (cutting load times from 2–3 min to 2–5 sec), Firebase OTP auth, deep linking, and FCM notifications.",
           "Engineered a React 18 & TypeScript workforce management web platform handling 50,000+ records via streaming data fetching, virtualization, and non-blocking rendering.",
           "Built reusable UI components with Tailwind CSS and Material UI, improving delivery speed and visual consistency across modules.",
         ],
@@ -302,7 +439,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "goo-business",
     company: "Goo Business",
-    location: "India",
+    location: "Remote · India",
     totalPeriod: "Jun 2024 – Nov 2024",
     isCurrent: false,
     tags: ["React.js", "JavaScript", "Responsive Design", "UI Optimization"],
@@ -310,6 +447,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       {
         title: "Web Developer Intern",
         period: "Jun 2024 – Nov 2024",
+        badge: "Internship",
         highlights: [
           "Built and enhanced responsive web pages using React.js, delivering dynamic UI components and optimizing page performance across desktop and mobile devices.",
         ],
@@ -326,28 +464,49 @@ export const PROJECTS: ProjectItem[] = [
     title: "Home Services Booking & Partner Management Platform",
     subtitle: "Dual Customer & Service Partner Mobile Ecosystem",
     category: "Mobile",
-    platform: "React Native CLI · Android",
-    impactBadge: "Production · Google Play Store",
+    visualType: "mobile-dual",
+    platform: "React Native CLI · Android & iOS",
+    impactBadge: "In Production · Android & iOS",
     summary:
-      "End-to-end home services marketplace powering both Customer and Service Partner mobile applications with booking management, RFQ bidding, live chat, and location tracking.",
+      "Cross-platform (Android & iOS) home services marketplace currently in production, featuring live Google Maps tracking with customer ETA & distance, Firebase Firestore real-time chat, RFQ bidding, site-visit quotes, and price negotiation.",
     highlights: [
-      "Built dual Customer and Service Partner apps supporting authentication, booking lifecycle, Request for Quotation (RFQ), partner quotations, and job rebroadcasting workflows.",
-      "Integrated GraphQL APIs via Apollo Client, real-time chat, document uploads, Google Maps location services, and Firebase/Notifee notifications.",
-      "Managed Android AAB production builds, Google Play Store deployments, app updates, and release maintenance.",
+      "Google Maps & Live ETA: Partners view customer locations and routes on an interactive map while real-time GPS tracking surfaces clear Estimated Time (ETA) and distance to customers.",
+      "Firebase Firestore Chat & Alerts: Implemented real-time Partner–Customer messaging via Cloud Firestore paired with FCM & Notifee trip/booking push notifications.",
+      "Full RFQ, Site-Visit & Booking Lifecycle: Built GraphQL (Apollo Client), Redux Toolkit, and NativeWind workflows covering fixed/negotiable quotes, counter-offer negotiations, before/after proof photos, warranty logging, and Play Store AAB releases.",
     ],
     techStack: [
       "React Native CLI",
       "TypeScript",
+      "NativeWind",
       "Redux Toolkit",
-      "GraphQL",
-      "Apollo Client",
-      "Firebase",
-      "Notifee",
+      "Apollo GraphQL",
+      "React Navigation",
       "Google Maps",
+      "Firebase Firestore",
+      "Notifee",
     ],
+    caseStudy: {
+      challenge:
+        "Coordinate real-time GPS tracking, live chat, multi-step pricing negotiations, and strict booking transitions (pending_quote → quoted → confirmed → trip_started → in_progress → completed) across two separate production mobile apps.",
+      architecture: [
+        "Google Maps Route & Live GPS Tracking: Built live partner location broadcasting on trip start so partners see customer coordinates on a route map while customers receive clear live ETA and distance updates.",
+        "Firebase Firestore Real-Time Chat & Notifications: Implemented instant Customer–Partner chat threads in Cloud Firestore alongside FCM & Notifee push notifications for quotes, trips, and job updates.",
+        "RFQ, Site-Visit & Negotiation Engine: Modeled Standard vs. Site-Visit quotes, counter-offer price negotiation timelines, material purchase claims, before/after completion proof photos, and warranty attachment using Redux Toolkit thunks, Apollo GraphQL, React Navigation, and NativeWind.",
+      ],
+      outcome:
+        "Both Customer and Service Partner applications are live in production across Android and iOS and published on Google Play Store.",
+    },
     links: {
-      // Add live / GitHub / Play Store links anytime:
-      // playStore: "https://play.google.com/store/apps/details?id=...",
+      playStoreApps: [
+        {
+          label: "Customer App",
+          url: "https://play.google.com/store/apps/details?id=com.handyman.go",
+        },
+        {
+          label: "Partner App",
+          url: "https://play.google.com/store/apps/details?id=com.handymanGo.partner",
+        },
+      ],
     },
   },
   {
@@ -355,6 +514,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Workforce Management & Resource Optimization Platform",
     subtitle: "Enterprise Predictive Analytics Dashboard",
     category: "Web",
+    visualType: "analytics-grid",
     platform: "React 18 · TypeScript Web App",
     impactBadge: "50,000+ Records · Non-blocking UI",
     summary:
@@ -372,6 +532,17 @@ export const PROJECTS: ProjectItem[] = [
       "Material UI",
       "REST APIs",
     ],
+    caseStudy: {
+      challenge:
+        "Rendering 50,000+ workforce records at once caused browser main-thread freezes, slow initial paint, and sluggish filter interactions.",
+      architecture: [
+        "Implemented streaming-based API data fetching so records hydrate incrementally rather than blocking on a single massive JSON payload.",
+        "Combined list virtualization with memoized row cells to keep DOM node count constant regardless of dataset size.",
+        "Built a hybrid Material UI + Tailwind CSS design system backed by Redux Toolkit for consistent enterprise analytics modules.",
+      ],
+      outcome:
+        "Delivered smooth, non-blocking scrolling and filtering across 50,000+ records in production.",
+    },
     links: {},
   },
   {
@@ -379,14 +550,15 @@ export const PROJECTS: ProjectItem[] = [
     title: "Short Video Sharing Mobile Application",
     subtitle: "High-Performance Short-Form Video Platform",
     category: "Mobile",
-    platform: "React Native CLI · Android",
-    impactBadge: "Load Time: 2–3 min → 2–5 sec",
+    visualType: "video-stream",
+    platform: "React Native CLI · Android & iOS",
+    impactBadge: "2–5s HLS · Android in Prod",
     summary:
-      "Short-form video Android application enabling video upload, playback, and engagement with adaptive streaming tuned for low-bandwidth mobile networks.",
+      "Cross-platform (Android & iOS) short-form video application—currently live in production on Android—enabling video upload, playback, and engagement with adaptive HLS streaming tuned for low-bandwidth networks.",
     highlights: [
       "Implemented HLS (M3U8) adaptive video streaming, reducing video load times from 2–3 minutes down to 2–5 seconds on low-bandwidth networks.",
       "Eliminated infinite-scroll lag via virtualized lists and integrated Firebase OTP authentication with SMS autofill, FCM push notifications, and multi-language (i18n) support.",
-      "Handled Google Play Store publishing, including Android App Bundle (AAB) build generation and release management.",
+      "Built with cross-platform Android & iOS support and published the production Android release (AAB) on Google Play Store.",
     ],
     techStack: [
       "React Native CLI",
@@ -396,7 +568,63 @@ export const PROJECTS: ProjectItem[] = [
       "FCM",
       "i18n",
     ],
-    links: {},
+    caseStudy: {
+      challenge:
+        "Full MP4 video downloads took 2–3 minutes to buffer on constrained mobile networks, and rapid vertical feed scrolling caused frame drops.",
+      architecture: [
+        "Switched playback to adaptive HLS (M3U8) segmented streaming so playback begins within seconds at network-appropriate bitrates.",
+        "Tuned virtualized feed rendering and active-view playback lifecycle to prevent off-screen decoder contention.",
+        "Added Firebase OTP SMS autofill, FCM deep-linked notifications, and multi-language (i18n) support across Android & iOS targets.",
+      ],
+      outcome:
+        "Cut video startup latency from 2–3 minutes down to 2–5 seconds on low-bandwidth networks; Android app is currently live in production on Google Play Store.",
+    },
+    links: {
+      playStoreApps: [
+        {
+          label: "Play Store (Android)",
+          url: "https://play.google.com/store/apps/details?id=com.xeways.yeet",
+        },
+      ],
+    },
+  },
+  {
+    id: "developer-portfolio",
+    title: "Developer Portfolio & Multi-Theme Showcase",
+    subtitle: "Next.js 15 App Router · Open Source",
+    category: "Web",
+    visualType: "nextjs-portfolio",
+    platform: "Next.js 15 · TypeScript",
+    impactBadge: "8 Live Themes · Static SEO",
+    summary:
+      "Personal developer portfolio engineered with Next.js 15 App Router, React 19, TypeScript, and Tailwind CSS v4 featuring multi-route navigation, dynamic project case-study routes, and an 8-theme CSS-token engine.",
+    highlights: [
+      "Structured multi-route Next.js App Router architecture (/about, /skills, /experience, /projects, /education, /contact) plus statically generated /projects/[id] dynamic case-study pages.",
+      "Built a zero-flash theme persistence pipeline injecting CSS custom properties before hydration across 8 curated light and dark palettes.",
+      "Configured dynamic Next.js ImageResponse Open Graph cards, SVG app icon generation, and per-route SEO metadata.",
+    ],
+    techStack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Lucide Icons",
+    ],
+    caseStudy: {
+      challenge:
+        "Deliver an expressive, recruiter-friendly portfolio with instant theme switching (no dark/light hydration flicker) and rich social preview cards.",
+      architecture: [
+        "Inline pre-hydration theme bootstrap in layout.tsx synchronizing localStorage tokens onto root CSS variables.",
+        "Typed data-driven UI components with accessible keyboard-navigable dialogs, category tabs, and scroll-spy navigation.",
+        "Built-in Next.js opengraph-image.tsx and icon.tsx routes generating crisp social cards and favicons at build time.",
+      ],
+      outcome:
+        "100% statically prerendered Next.js 15 site with clean social sharing metadata and full open-source code on GitHub.",
+    },
+    links: {
+      github:
+        "https://github.com/ManchodiRahulGandhi/rahul-manchodi-portfolio",
+    },
   },
 ];
 
@@ -408,6 +636,25 @@ export const EDUCATION: EducationItem[] = [
     institution: "Sree Vahini Institute of Science and Technology",
     location: "Tiruvuru, Andhra Pradesh",
     period: "2019 – 2023",
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "nareshit-java-fullstack",
+    title: "Full Stack Java Web Development",
+    issuer: "NareshIT",
+    period: "2024",
+    summary:
+      "Core Java, JDBC, Servlets, Spring Boot, RESTful Web Services, SQL, and frontend fundamentals.",
+  },
+  {
+    id: "goo-business-intern",
+    title: "Web Developer Internship Certificate",
+    issuer: "Goo Business",
+    period: "Jun 2024 – Nov 2024",
+    summary:
+      "Built responsive React.js UI components and optimized web performance across desktop and mobile.",
   },
 ];
 

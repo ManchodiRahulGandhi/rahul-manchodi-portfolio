@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { SITE_CONFIG } from "@/constants/portfolio";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import { PROFILE, SITE_CONFIG, getSiteUrl } from "@/constants/portfolio";
 import {
   CSS_VAR_MAP,
   THEME_STORAGE_KEY,
@@ -8,8 +10,31 @@ import {
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: SITE_CONFIG.title,
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: SITE_CONFIG.title,
+    template: `%s | ${PROFILE.name}`,
+  },
   description: SITE_CONFIG.description,
+  keywords: [...SITE_CONFIG.keywords],
+  authors: [{ name: PROFILE.fullName, url: PROFILE.socials.github }],
+  creator: PROFILE.name,
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    siteName: `${PROFILE.name} — Portfolio`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const themeInitScript = `
@@ -29,7 +54,7 @@ const themeInitScript = `
           });
         }
       } else {
-        root.setAttribute('data-theme', 'midnight-dark');
+        root.setAttribute('data-theme', 'cyber-slate');
         root.classList.add('dark');
       }
     } catch (e) {}
@@ -46,7 +71,11 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen">{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

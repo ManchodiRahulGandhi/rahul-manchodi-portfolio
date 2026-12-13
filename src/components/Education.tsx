@@ -1,19 +1,16 @@
-import { Calendar, GraduationCap, MapPin } from "lucide-react";
-import { EDUCATION } from "@/constants/portfolio";
+import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
+import { CERTIFICATIONS, EDUCATION } from "@/constants/portfolio";
 
 export default function Education() {
   return (
-    <section
-      id="education"
-      className="scroll-mt-20 border-t border-border-subtle py-16 sm:py-20"
-    >
+    <section id="education" className="scroll-mt-20 py-12 sm:py-16">
       <div className="section-container">
         <div className="mb-10">
           <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
-            Education
+            Education &amp; Credentials
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-            Academic Background
+            Academic Background &amp; Training
           </h2>
         </div>
 
@@ -44,6 +41,36 @@ export default function Education() {
               <div className="inline-flex self-start items-center gap-1.5 rounded-full border border-border-subtle bg-surface-muted px-3.5 py-1.5 text-xs font-semibold text-ink-secondary sm:self-center">
                 <Calendar className="h-3.5 w-3.5 text-accent-ink" />
                 <span>{edu.period}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Certifications & Training */}
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {CERTIFICATIONS.map((cert) => (
+            <article
+              key={cert.id}
+              className="card-surface card-surface-hover flex items-start gap-4 p-5"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
+                <Award className="h-5 w-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold text-ink-primary">
+                    {cert.title}
+                  </h3>
+                  <span className="rounded-full border border-border-subtle bg-surface-muted px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted">
+                    {cert.period}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs font-semibold text-accent-ink">
+                  {cert.issuer}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                  {cert.summary}
+                </p>
               </div>
             </article>
           ))}

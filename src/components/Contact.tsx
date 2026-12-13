@@ -15,12 +15,17 @@ import {
 import { CONTACT_SECTION, PROFILE } from "@/constants/portfolio";
 
 export default function Contact() {
-  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+  const [copiedField, setCopiedField] = useState<
+    "email" | "phone" | "message" | null
+  >(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const copyValue = async (value: string, field: "email" | "phone") => {
+  const copyValue = async (
+    value: string,
+    field: "email" | "phone" | "message"
+  ) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedField(field);
@@ -28,6 +33,13 @@ export default function Contact() {
     } catch {
       // Fallback ignored
     }
+  };
+
+  const handleCopyMessage = () => {
+    const formatted = `To: ${PROFILE.email}\nFrom: ${name.trim() || "Visitor"}${
+      email.trim() ? ` (${email.trim()})` : ""
+    }\n\n${message.trim() || "Hi Rahul, I'd like to connect regarding an opportunity."}`;
+    void copyValue(formatted, "message");
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -44,10 +56,7 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      className="scroll-mt-20 border-t border-border-subtle py-16 sm:py-24"
-    >
+    <section id="contact" className="scroll-mt-20 py-12 sm:py-16">
       <div className="section-container">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Left Column: Direct Details */}
@@ -246,13 +255,32 @@ export default function Contact() {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast shadow-sm transition-colors hover:bg-accent-hover"
-                >
-                  <Send className="h-4 w-4" />
-                  <span>{CONTACT_SECTION.ctaPrimaryLabel}</span>
-                </button>
+                <div className="flex flex-col gap-2.5 sm:flex-row">
+                  <button
+                    type="submit"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast shadow-sm transition-colors hover:bg-accent-hover"
+                  >
+                    <Send className="h-4 w-4" />
+                    <span>{CONTACT_SECTION.ctaPrimaryLabel}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyMessage}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-surface-muted px-4 py-3 text-xs font-semibold text-ink-primary transition-colors hover:border-border-hover"
+                  >
+                    {copiedField === "message" ? (
+                      <>
+                        <Check className="h-4 w-4 text-emerald-500" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" />
+                        <span>Copy Draft</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </form>
           </div>
