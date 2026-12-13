@@ -1,19 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import {
-  ExternalLink,
-  Github,
-  Globe,
-  Play,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Globe, Layers, Smartphone, Sparkles } from "lucide-react";
 import {
   PROJECTS,
   PROJECT_CATEGORIES,
   type ProjectCategory,
 } from "@/constants/portfolio";
+import ProjectExternalLinks from "@/components/ProjectExternalLinks";
+import ProjectVisualPreview from "@/components/ProjectVisualPreview";
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
@@ -24,18 +20,15 @@ export default function Projects() {
       : PROJECTS.filter((project) => project.category === activeCategory);
 
   return (
-    <section
-      id="projects"
-      className="scroll-mt-20 border-t border-border-subtle py-16 sm:py-20"
-    >
+    <section id="projects" className="py-14 sm:py-18">
       <div className="section-container">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
-              Featured Work
+              Project Catalog
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-              Production Projects
+              Select a Project for Full Architecture &amp; Case Study
             </h2>
           </div>
 
@@ -67,13 +60,9 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-2">
           {filteredProjects.map((project) => {
             const isMobile = project.category === "Mobile";
-            const hasLinks =
-              project.links?.live ||
-              project.links?.github ||
-              project.links?.playStore;
 
             return (
               <article
@@ -81,6 +70,10 @@ export default function Projects() {
                 className="card-surface card-surface-hover flex flex-col justify-between p-6"
               >
                 <div>
+                  <div className="mb-5">
+                    <ProjectVisualPreview type={project.visualType} />
+                  </div>
+
                   {/* Top Badges */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface-muted px-2.5 py-1 text-xs font-semibold text-ink-secondary">
@@ -100,7 +93,12 @@ export default function Projects() {
 
                   {/* Title & Subtitle */}
                   <h3 className="mt-4 text-lg font-bold leading-snug text-ink-primary">
-                    {project.title}
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className="transition-colors hover:text-accent-ink"
+                    >
+                      {project.title}
+                    </Link>
                   </h3>
                   <p className="mt-1 text-xs font-semibold text-accent-ink">
                     {project.subtitle}
@@ -122,7 +120,7 @@ export default function Projects() {
                   </ul>
                 </div>
 
-                {/* Footer: Tech Stack + Optional Links */}
+                {/* Footer: Tech Stack + Route & Store Links */}
                 <div className="mt-6 border-t border-border-subtle pt-4">
                   <div className="flex flex-wrap gap-1.5">
                     {project.techStack.map((tech) => (
@@ -135,43 +133,18 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {hasLinks && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.links?.live && (
-                        <a
-                          href={project.links.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-accent-contrast hover:bg-accent-hover"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                          <span>Live Demo</span>
-                        </a>
-                      )}
-                      {project.links?.playStore && (
-                        <a
-                          href={project.links.playStore}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
-                        >
-                          <Play className="h-3.5 w-3.5" />
-                          <span>Play Store</span>
-                        </a>
-                      )}
-                      {project.links?.github && (
-                        <a
-                          href={project.links.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-semibold text-ink-secondary hover:bg-surface-muted hover:text-ink-primary"
-                        >
-                          <Github className="h-3.5 w-3.5" />
-                          <span>Source</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-accent-border bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-accent-contrast"
+                    >
+                      <Layers className="h-3.5 w-3.5" />
+                      <span>Open Case Study</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+
+                    <ProjectExternalLinks links={project.links} />
+                  </div>
                 </div>
               </article>
             );

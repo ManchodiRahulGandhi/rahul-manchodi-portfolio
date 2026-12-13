@@ -37,7 +37,7 @@ export interface PortfolioTheme {
 
 export const THEME_STORAGE_KEY = "portfolio-theme-id";
 export const THEME_TOKENS_STORAGE_KEY = "portfolio-theme-tokens";
-export const DEFAULT_THEME_ID = "midnight-dark";
+export const DEFAULT_THEME_ID = "cyber-slate";
 
 export const THEMES: PortfolioTheme[] = [
   {

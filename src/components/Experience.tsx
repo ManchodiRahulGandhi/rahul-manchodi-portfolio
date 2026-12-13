@@ -1,12 +1,9 @@
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { ArrowUpRight, Briefcase, Calendar, MapPin } from "lucide-react";
 import { EXPERIENCES } from "@/constants/portfolio";
 
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="scroll-mt-20 border-t border-border-subtle py-16 sm:py-20"
-    >
+    <section id="experience" className="scroll-mt-20 py-12 sm:py-16">
       <div className="section-container">
         <div className="mb-10">
           <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
@@ -59,14 +56,40 @@ export default function Experience() {
 
                 {/* Roles Progression */}
                 <div className="mt-5 space-y-6">
-                  {exp.roles.map((role) => (
-                    <div key={`${exp.id}-${role.title}`}>
+                  {exp.roles.map((role, roleIdx) => (
+                    <div
+                      key={`${exp.id}-${role.title}`}
+                      className={
+                        exp.roles.length > 1
+                          ? "relative pl-5 before:absolute before:top-2 before:bottom-0 before:left-1.5 before:w-px before:bg-border-subtle last:before:hidden"
+                          : ""
+                      }
+                    >
+                      {exp.roles.length > 1 && (
+                        <span
+                          aria-hidden="true"
+                          className={`absolute top-1.5 left-0 h-3 w-3 rounded-full border-2 ${
+                            roleIdx === 0 && exp.isCurrent
+                              ? "border-accent bg-accent"
+                              : "border-border-hover bg-surface"
+                          }`}
+                        />
+                      )}
+
                       <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <Briefcase className="h-4 w-4 text-accent-ink" />
                           <h4 className="text-sm font-bold text-ink-primary">
                             {role.title}
                           </h4>
+                          {role.badge && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                              {role.badge === "Promoted" && (
+                                <ArrowUpRight className="h-3 w-3" />
+                              )}
+                              {role.badge}
+                            </span>
+                          )}
                         </div>
                         <span className="text-xs font-medium text-ink-muted">
                           {role.period}
