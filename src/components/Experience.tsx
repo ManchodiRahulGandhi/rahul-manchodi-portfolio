@@ -1,21 +1,24 @@
 import { ArrowUpRight, Briefcase, Calendar, MapPin } from "lucide-react";
+import Reveal from "@/components/Reveal";
 import { EXPERIENCES } from "@/constants/portfolio";
 
 export default function Experience() {
   return (
     <section id="experience" className="scroll-mt-20 py-12 sm:py-16">
       <div className="section-container">
-        <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
-            Work Experience
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-            Professional Journey
-          </h2>
-        </div>
+        <Reveal delayMs={120}>
+          <div className="mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
+              Work Experience
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+              Professional Journey
+            </h2>
+          </div>
+        </Reveal>
 
         <div className="relative space-y-6 before:absolute before:top-2 before:bottom-2 before:left-4 before:hidden before:w-px before:bg-border-subtle sm:before:block">
-          {EXPERIENCES.map((exp) => (
+          {EXPERIENCES.map((exp, expIdx) => (
             <div key={exp.id} className="relative sm:pl-12">
               {/* Timeline dot */}
               <div
@@ -27,7 +30,8 @@ export default function Experience() {
                 }`}
               />
 
-              <article className="card-surface card-surface-hover p-6">
+              <Reveal delayMs={160 + expIdx * 140}>
+                <article className="card-surface card-surface-hover p-6">
                 {/* Company Header */}
                 <div className="flex flex-col justify-between gap-2 border-b border-border-subtle pb-4 sm:flex-row sm:items-center">
                   <div>
@@ -119,7 +123,8 @@ export default function Experience() {
                     </span>
                   ))}
                 </div>
-              </article>
+                </article>
+              </Reveal>
             </div>
           ))}
         </div>

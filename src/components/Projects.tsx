@@ -22,7 +22,10 @@ export default function Projects() {
   return (
     <section id="projects" className="py-14 sm:py-18">
       <div className="section-container">
-        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div
+          style={{ animationDelay: "160ms" }}
+          className="animate-home-up mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+        >
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
               Project Catalog
@@ -61,14 +64,16 @@ export default function Projects() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {filteredProjects.map((project) => {
+          {filteredProjects.map((project, idx) => {
             const isMobile = project.category === "Mobile";
 
             return (
-              <article
-                key={project.id}
-                className="card-surface card-surface-hover flex flex-col justify-between p-6"
+              <div
+                key={`${activeCategory}-${project.id}`}
+                style={{ animationDelay: `${240 + (idx % 2) * 120}ms` }}
+                className="animate-home-up"
               >
+                <article className="card-surface card-surface-hover flex h-full flex-col justify-between p-6">
                 <div>
                   <div className="mb-5">
                     <ProjectVisualPreview type={project.visualType} />
@@ -146,7 +151,8 @@ export default function Projects() {
                     <ProjectExternalLinks links={project.links} />
                   </div>
                 </div>
-              </article>
+                </article>
+              </div>
             );
           })}
         </div>

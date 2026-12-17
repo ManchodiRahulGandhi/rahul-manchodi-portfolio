@@ -4,17 +4,29 @@ import { ArrowLeft, FolderGit2 } from "lucide-react";
 export default function NotFound() {
   return (
     <section className="section-container flex min-h-[65vh] flex-col items-center justify-center py-16 text-center">
-      <span className="rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-xs font-bold text-accent-ink">
+      <span
+        style={{ animationDelay: "100ms" }}
+        className="animate-home-up rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-xs font-bold text-accent-ink"
+      >
         404 · Route Not Found
       </span>
-      <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl">
+      <h1
+        style={{ animationDelay: "200ms" }}
+        className="animate-home-up mt-4 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl"
+      >
         This page doesn&apos;t exist.
       </h1>
-      <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-secondary">
+      <p
+        style={{ animationDelay: "300ms" }}
+        className="animate-home-up mt-3 max-w-md text-sm leading-relaxed text-ink-secondary"
+      >
         The route you requested could not be found. Jump back to the overview or
         explore my production case studies.
       </p>
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <div
+        style={{ animationDelay: "400ms" }}
+        className="animate-home-up mt-7 flex flex-wrap items-center justify-center gap-3"
+      >
         <Link
           href="/"
           className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast hover:bg-accent-hover"

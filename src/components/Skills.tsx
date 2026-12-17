@@ -24,7 +24,10 @@ export default function Skills() {
   return (
     <section id="skills" className="scroll-mt-20 py-12 sm:py-16">
       <div className="section-container">
-        <div className="mb-8">
+        <div
+          style={{ animationDelay: "160ms" }}
+          className="animate-home-up mb-8"
+        >
           <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
             Technical Skills
           </p>
@@ -34,7 +37,10 @@ export default function Skills() {
         </div>
 
         {/* Category Filter Pills */}
-        <div className="mb-7 flex flex-wrap gap-2">
+        <div
+          style={{ animationDelay: "240ms" }}
+          className="animate-home-up mb-7 flex flex-wrap gap-2"
+        >
           <button
             type="button"
             onClick={() => setSelectedCategoryId("all")}
@@ -66,14 +72,16 @@ export default function Skills() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {visibleCategories.map((category) => {
+          {visibleCategories.map((category, idx) => {
             const Icon = ICON_MAP[category.icon];
 
             return (
               <div
-                key={category.id}
-                className="card-surface card-surface-hover flex flex-col p-6"
+                key={`${selectedCategoryId}-${category.id}`}
+                style={{ animationDelay: `${260 + (idx % 3) * 100}ms` }}
+                className="animate-home-up"
               >
+                <div className="card-surface card-surface-hover flex h-full flex-col p-6">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
                     <Icon className="h-5 w-5" />
@@ -97,6 +105,7 @@ export default function Skills() {
                       <span>{skill}</span>
                     </span>
                   ))}
+                </div>
                 </div>
               </div>
             );
