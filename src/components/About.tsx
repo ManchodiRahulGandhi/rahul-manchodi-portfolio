@@ -20,7 +20,7 @@ export default function About() {
         <Reveal delayMs={120}>
           <div className="mb-10">
             <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
-              About Me
+              Background &amp; Focus
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
               Engineering reliable user experiences across Mobile &amp; Web
