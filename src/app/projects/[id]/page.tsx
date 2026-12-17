@@ -10,6 +10,7 @@ import {
 import PageHeader from "@/components/PageHeader";
 import ProjectExternalLinks from "@/components/ProjectExternalLinks";
 import ProjectVisualPreview from "@/components/ProjectVisualPreview";
+import Reveal from "@/components/Reveal";
 import { PROJECTS } from "@/constants/portfolio";
 
 interface ProjectDetailPageProps {
@@ -68,7 +69,8 @@ export default async function ProjectDetailPage({
       <section className="py-12 sm:py-16">
         <div className="section-container space-y-8">
           {/* Overview Banner */}
-          <div className="card-surface grid gap-6 p-6 lg:grid-cols-12 lg:items-center lg:p-8">
+          <Reveal delayMs={140}>
+            <div className="card-surface grid gap-6 p-6 lg:grid-cols-12 lg:items-center lg:p-8">
             <div className="lg:col-span-5">
               <ProjectVisualPreview
                 type={project.visualType}
@@ -110,64 +112,74 @@ export default async function ProjectDetailPage({
                 />
               </div>
             </div>
-          </div>
+            </div>
+          </Reveal>
 
           {/* Engineering Deep Dive */}
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
-              <article className="card-surface p-6">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-accent-ink">
-                  Engineering Challenge
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                  {project.caseStudy.challenge}
-                </p>
-              </article>
+              <Reveal delayMs={180}>
+                <article className="card-surface p-6">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-accent-ink">
+                    Engineering Challenge
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    {project.caseStudy.challenge}
+                  </p>
+                </article>
+              </Reveal>
 
-              <article className="card-surface p-6">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-accent-ink">
-                  Architecture &amp; Key Decisions
-                </h2>
-                <ul className="mt-3 space-y-3 text-sm leading-relaxed text-ink-secondary">
-                  {project.caseStudy.architecture.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              <Reveal delayMs={280}>
+                <article className="card-surface p-6">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-accent-ink">
+                    Architecture &amp; Key Decisions
+                  </h2>
+                  <ul className="mt-3 space-y-3 text-sm leading-relaxed text-ink-secondary">
+                    {project.caseStudy.architecture.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
             </div>
 
             <div className="space-y-6 lg:col-span-5">
-              <article className="card-surface p-6">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-accent-ink">
-                  Key Deliverables
-                </h2>
-                <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
-                  {project.highlights.map((bullet, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              <Reveal delayMs={220}>
+                <article className="card-surface p-6">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-accent-ink">
+                    Key Deliverables
+                  </h2>
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+                    {project.highlights.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
 
-              <article className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-6">
-                <h2 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                  <CheckCircle2 className="h-4 w-4" />
-                  Production Outcome
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-primary">
-                  {project.caseStudy.outcome}
-                </p>
-              </article>
+              <Reveal delayMs={320}>
+                <article className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-6">
+                  <h2 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                    <CheckCircle2 className="h-4 w-4" />
+                    Production Outcome
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-primary">
+                    {project.caseStudy.outcome}
+                  </p>
+                </article>
+              </Reveal>
             </div>
           </div>
 
           {/* Prev / Next Route Navigation */}
-          <div className="flex flex-col justify-between gap-4 border-t border-border-subtle pt-6 sm:flex-row sm:items-center">
+          <Reveal delayMs={180}>
+            <div className="flex flex-col justify-between gap-4 border-t border-border-subtle pt-6 sm:flex-row sm:items-center">
             {prevProject ? (
               <Link
                 href={`/projects/${prevProject.id}`}
@@ -209,7 +221,8 @@ export default async function ProjectDetailPage({
                 <ArrowRight className="h-4 w-4 shrink-0 text-accent-ink" />
               </Link>
             )}
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

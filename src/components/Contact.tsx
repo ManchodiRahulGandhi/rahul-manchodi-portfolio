@@ -12,6 +12,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
+import Reveal from "@/components/Reveal";
 import { CONTACT_SECTION, PROFILE } from "@/constants/portfolio";
 
 export default function Contact() {
@@ -61,20 +62,23 @@ export default function Contact() {
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Left Column: Direct Details */}
           <div className="lg:col-span-6">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
-              {CONTACT_SECTION.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-              {CONTACT_SECTION.heading}
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
-              {CONTACT_SECTION.description}
-            </p>
+            <Reveal delayMs={120}>
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
+                {CONTACT_SECTION.eyebrow}
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+                {CONTACT_SECTION.heading}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                {CONTACT_SECTION.description}
+              </p>
+            </Reveal>
 
             {/* Direct Contact Cards */}
             <div className="mt-7 space-y-3">
               {/* Email */}
-              <div className="card-surface flex items-center justify-between gap-3 p-4">
+              <Reveal delayMs={200}>
+                <div className="card-surface flex items-center justify-between gap-3 p-4">
                 <a
                   href={`mailto:${PROFILE.email}`}
                   className="flex min-w-0 items-center gap-3"
@@ -107,10 +111,12 @@ export default function Contact() {
                     </>
                   )}
                 </button>
-              </div>
+                </div>
+              </Reveal>
 
               {/* Phone */}
-              <div className="card-surface flex items-center justify-between gap-3 p-4">
+              <Reveal delayMs={290}>
+                <div className="card-surface flex items-center justify-between gap-3 p-4">
                 <a
                   href={PROFILE.phoneHref}
                   className="flex min-w-0 items-center gap-3"
@@ -143,24 +149,28 @@ export default function Contact() {
                     </>
                   )}
                 </button>
-              </div>
+                </div>
+              </Reveal>
 
               {/* Location */}
-              <div className="card-surface flex items-center gap-3 p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
-                  <MapPin className="h-5 w-5" />
+              <Reveal delayMs={380}>
+                <div className="card-surface flex items-center gap-3 p-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-ink-muted">Location</p>
+                    <p className="text-sm font-semibold text-ink-primary">
+                      {PROFILE.location}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-medium text-ink-muted">Location</p>
-                  <p className="text-sm font-semibold text-ink-primary">
-                    {PROFILE.location}
-                  </p>
-                </div>
-              </div>
+              </Reveal>
             </div>
 
             {/* Social + Resume Buttons */}
-            <div className="mt-6 flex flex-wrap gap-3">
+            <Reveal delayMs={460}>
+              <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={PROFILE.socials.linkedin}
                 target="_blank"
@@ -187,12 +197,14 @@ export default function Contact() {
                 <Download className="h-4 w-4" />
                 <span>{CONTACT_SECTION.ctaSecondaryLabel}</span>
               </a>
-            </div>
+              </div>
+            </Reveal>
           </div>
 
           {/* Right Column: Quick Message Composer */}
           <div className="lg:col-span-6">
-            <form onSubmit={handleSubmit} className="card-surface p-6 sm:p-7">
+            <Reveal delayMs={220}>
+              <form onSubmit={handleSubmit} className="card-surface p-6 sm:p-7">
               <h3 className="text-lg font-bold text-ink-primary">
                 Send a Quick Message
               </h3>
@@ -282,7 +294,8 @@ export default function Contact() {
                   </button>
                 </div>
               </div>
-            </form>
+              </form>
+            </Reveal>
           </div>
         </div>
       </div>

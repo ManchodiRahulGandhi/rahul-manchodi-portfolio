@@ -6,13 +6,11 @@ import { useState } from "react";
 import {
   ArrowRight,
   Check,
-  Clock,
   Copy,
   Download,
   Github,
   Linkedin,
   Mail,
-  MapPin,
   Terminal,
 } from "lucide-react";
 import { HIGHLIGHTS, PROFILE, WORKBENCH_TABS } from "@/constants/portfolio";
@@ -49,33 +47,18 @@ export default function Hero() {
           backgroundImage:
             "linear-gradient(to right, var(--hero-glow-from), var(--hero-glow-to))",
         }}
-        className="pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-96 max-w-5xl rounded-full blur-3xl"
+        className="animate-hero-glow pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-96 max-w-5xl rounded-full blur-3xl"
       />
 
       <div className="section-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           {/* Left Column: Core Pitch & CTAs */}
           <div className="lg:col-span-7">
-            {/* Availability + Location + Notice */}
-            <div className="mb-5 flex flex-wrap items-center gap-2">
-              {PROFILE.isAvailable && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-                  {PROFILE.availabilityText}
-                </span>
-              )}
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-                <MapPin className="h-3.5 w-3.5 text-accent-ink" />
-                {PROFILE.location}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-                <Clock className="h-3.5 w-3.5 text-accent-ink" />
-                {PROFILE.noticePeriod}
-              </span>
-            </div>
-
             {/* Name & Headline */}
-            <div className="flex items-center gap-3.5">
+            <div
+              style={{ animationDelay: "150ms" }}
+              className="animate-home-up flex items-center gap-3.5"
+            >
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-2 border-accent-border bg-surface-muted shadow-md sm:h-16 sm:w-16">
                 <Image
                   src={PROFILE.avatarUrl}
@@ -95,12 +78,18 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-5xl sm:leading-[1.1]">
+            <h1
+              style={{ animationDelay: "260ms" }}
+              className="animate-home-up mt-4 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-5xl sm:leading-[1.1]"
+            >
               {PROFILE.headline}
             </h1>
 
             {/* Role pills */}
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div
+              style={{ animationDelay: "380ms" }}
+              className="animate-home-up mt-5 flex flex-wrap gap-2"
+            >
               {PROFILE.subRoles.map((role) => (
                 <span
                   key={role}
@@ -112,12 +101,18 @@ export default function Hero() {
             </div>
 
             {/* Summary */}
-            <p className="mt-5 text-base leading-relaxed text-ink-secondary sm:text-lg">
+            <p
+              style={{ animationDelay: "500ms" }}
+              className="animate-home-up mt-5 text-base leading-relaxed text-ink-secondary sm:text-lg"
+            >
               {PROFILE.summary}
             </p>
 
             {/* Primary CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div
+              style={{ animationDelay: "620ms" }}
+              className="animate-home-up mt-7 flex flex-wrap items-center gap-3"
+            >
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast shadow-sm transition-all hover:bg-accent-hover"
@@ -145,7 +140,10 @@ export default function Hero() {
             </div>
 
             {/* Social & Quick Email Copy */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5 text-sm">
+            <div
+              style={{ animationDelay: "740ms" }}
+              className="animate-home-up mt-6 flex flex-wrap items-center gap-2.5 text-sm"
+            >
               <a
                 href={PROFILE.socials.github}
                 target="_blank"
@@ -187,7 +185,10 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Interactive Engineering Workbench Card */}
-          <div className="lg:col-span-5">
+          <div
+            style={{ animationDelay: "360ms" }}
+            className="animate-home-card lg:col-span-5"
+          >
             <div className="card-surface overflow-hidden shadow-lg">
               {/* Window Top Bar */}
               <div className="flex items-center justify-between border-b border-border-subtle bg-surface-muted/70 px-4 py-3">
@@ -233,7 +234,7 @@ export default function Hero() {
               </div>
 
               {/* Card Body */}
-              <div className="p-5">
+              <div key={activeTab.id} className="animate-tab-in p-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">
                   {activeTab.title}
                 </p>
@@ -275,15 +276,21 @@ export default function Hero() {
 
         {/* Highlights Strip */}
         <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {HIGHLIGHTS.map((stat) => (
-            <div key={stat.label} className="card-surface card-surface-hover p-5">
-              <p className="text-2xl font-extrabold tracking-tight text-accent-ink sm:text-3xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-sm font-semibold text-ink-primary">
-                {stat.label}
-              </p>
-              <p className="mt-0.5 text-xs text-ink-muted">{stat.detail}</p>
+          {HIGHLIGHTS.map((stat, index) => (
+            <div
+              key={stat.label}
+              style={{ animationDelay: `${780 + index * 120}ms` }}
+              className="animate-home-up"
+            >
+              <div className="card-surface card-surface-hover h-full p-5">
+                <p className="text-2xl font-extrabold tracking-tight text-accent-ink sm:text-3xl">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-ink-primary">
+                  {stat.label}
+                </p>
+                <p className="mt-0.5 text-xs text-ink-muted">{stat.detail}</p>
+              </div>
             </div>
           ))}
         </div>

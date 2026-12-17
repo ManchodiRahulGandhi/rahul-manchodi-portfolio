@@ -1,25 +1,26 @@
 import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
+import Reveal from "@/components/Reveal";
 import { CERTIFICATIONS, EDUCATION } from "@/constants/portfolio";
 
 export default function Education() {
   return (
     <section id="education" className="scroll-mt-20 py-12 sm:py-16">
       <div className="section-container">
-        <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
-            Education &amp; Credentials
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-            Academic Background &amp; Training
-          </h2>
-        </div>
+        <Reveal delayMs={120}>
+          <div className="mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
+              Education &amp; Credentials
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+              Academic Background &amp; Training
+            </h2>
+          </div>
+        </Reveal>
 
         <div className="grid gap-5">
-          {EDUCATION.map((edu) => (
-            <article
-              key={edu.id}
-              className="card-surface card-surface-hover flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center"
-            >
+          {EDUCATION.map((edu, idx) => (
+            <Reveal key={edu.id} delayMs={160 + idx * 120}>
+              <article className="card-surface card-surface-hover flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent-ink">
                   <GraduationCap className="h-6 w-6" />
@@ -42,17 +43,16 @@ export default function Education() {
                 <Calendar className="h-3.5 w-3.5 text-accent-ink" />
                 <span>{edu.period}</span>
               </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
 
         {/* Certifications & Training */}
         <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {CERTIFICATIONS.map((cert) => (
-            <article
-              key={cert.id}
-              className="card-surface card-surface-hover flex items-start gap-4 p-5"
-            >
+          {CERTIFICATIONS.map((cert, idx) => (
+            <Reveal key={cert.id} delayMs={200 + idx * 120}>
+              <article className="card-surface card-surface-hover flex h-full items-start gap-4 p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
                 <Award className="h-5 w-5" />
               </div>
@@ -73,6 +73,7 @@ export default function Education() {
                 </p>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

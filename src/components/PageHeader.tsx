@@ -31,11 +31,15 @@ export default function PageHeader({
           backgroundImage:
             "linear-gradient(to right, var(--hero-glow-from), var(--hero-glow-to))",
         }}
-        className="pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-64 max-w-4xl rounded-full blur-3xl"
+        className="animate-hero-glow pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-64 max-w-4xl rounded-full blur-3xl"
       />
 
       <div className="section-container">
-        <nav aria-label="Breadcrumb" className="mb-4">
+        <nav
+          aria-label="Breadcrumb"
+          style={{ animationDelay: "80ms" }}
+          className="animate-home-up mb-4"
+        >
           <ol className="flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
             {breadcrumbs.map((crumb, idx) => (
               <li key={crumb.label} className="inline-flex items-center gap-1.5">
@@ -57,13 +61,22 @@ export default function PageHeader({
           </ol>
         </nav>
 
-        <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
+        <p
+          style={{ animationDelay: "160ms" }}
+          className="animate-home-up text-xs font-bold uppercase tracking-widest text-accent-ink"
+        >
           {eyebrow}
         </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl">
+        <h1
+          style={{ animationDelay: "240ms" }}
+          className="animate-home-up mt-2 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl"
+        >
           {title}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+        <p
+          style={{ animationDelay: "320ms" }}
+          className="animate-home-up mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base"
+        >
           {description}
         </p>
       </div>

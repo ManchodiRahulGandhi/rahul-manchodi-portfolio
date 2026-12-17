@@ -12,6 +12,7 @@ import {
 import Hero from "@/components/Hero";
 import ProjectExternalLinks from "@/components/ProjectExternalLinks";
 import ProjectVisualPreview from "@/components/ProjectVisualPreview";
+import Reveal from "@/components/Reveal";
 import { PROJECTS } from "@/constants/portfolio";
 
 const ROUTE_CARDS = [
@@ -63,31 +64,31 @@ export default function HomePage() {
       {/* Featured Case Studies Preview */}
       <section className="border-t border-border-subtle py-16 sm:py-20">
         <div className="section-container">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
-                Selected Case Studies
-              </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-                Production Highlights
-              </h2>
-            </div>
+          <Reveal delayMs={120}>
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
+                  Selected Case Studies
+                </p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+                  Production Highlights
+                </h2>
+              </div>
 
-            <Link
-              href="/projects"
-              className="inline-flex self-start items-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-ink-primary transition-colors hover:border-border-hover hover:bg-surface-muted sm:self-auto"
-            >
-              <span>All {PROJECTS.length} Projects</span>
-              <ArrowRight className="h-3.5 w-3.5 text-accent-ink" />
-            </Link>
-          </div>
+              <Link
+                href="/projects"
+                className="inline-flex self-start items-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-ink-primary transition-colors hover:border-border-hover hover:bg-surface-muted sm:self-auto"
+              >
+                <span>All {PROJECTS.length} Projects</span>
+                <ArrowRight className="h-3.5 w-3.5 text-accent-ink" />
+              </Link>
+            </div>
+          </Reveal>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {featuredProjects.map((project) => (
-              <article
-                key={project.id}
-                className="card-surface card-surface-hover flex flex-col justify-between p-6"
-              >
+            {featuredProjects.map((project, index) => (
+              <Reveal key={project.id} delayMs={180 + index * 130}>
+                <article className="card-surface card-surface-hover flex h-full flex-col justify-between p-6">
                 <div>
                   <div className="mb-5">
                     <ProjectVisualPreview type={project.visualType} />
@@ -132,6 +133,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -140,24 +142,26 @@ export default function HomePage() {
       {/* Explore Portfolio Routes */}
       <section className="border-t border-border-subtle py-16 sm:py-20">
         <div className="section-container">
-          <div className="mb-10">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
-              Explore Routes
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-              Navigate by Section
-            </h2>
-          </div>
+          <Reveal delayMs={120}>
+            <div className="mb-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">
+                Explore Routes
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+                Navigate by Section
+              </h2>
+            </div>
+          </Reveal>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {ROUTE_CARDS.map((item) => {
+            {ROUTE_CARDS.map((item, index) => {
               const Icon = item.icon;
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="card-surface card-surface-hover group flex flex-col justify-between p-5"
-                >
+                <Reveal key={item.href} delayMs={140 + (index % 3) * 120}>
+                  <Link
+                    href={item.href}
+                    className="card-surface card-surface-hover group flex h-full flex-col justify-between p-5"
+                  >
                   <div>
                     <div className="flex items-center justify-between">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
@@ -180,6 +184,7 @@ export default function HomePage() {
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
+                </Reveal>
               );
             })}
           </div>
