@@ -6,13 +6,11 @@ import { useState } from "react";
 import {
   ArrowRight,
   Check,
-  Clock,
   Copy,
   Download,
   Github,
   Linkedin,
   Mail,
-  MapPin,
   Terminal,
 } from "lucide-react";
 import { HIGHLIGHTS, PROFILE, WORKBENCH_TABS } from "@/constants/portfolio";
@@ -56,24 +54,6 @@ export default function Hero() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           {/* Left Column: Core Pitch & CTAs */}
           <div className="lg:col-span-7">
-            {/* Availability + Location + Notice */}
-            <div className="mb-5 flex flex-wrap items-center gap-2">
-              {PROFILE.isAvailable && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-                  {PROFILE.availabilityText}
-                </span>
-              )}
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-                <MapPin className="h-3.5 w-3.5 text-accent-ink" />
-                {PROFILE.location}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-                <Clock className="h-3.5 w-3.5 text-accent-ink" />
-                {PROFILE.noticePeriod}
-              </span>
-            </div>
-
             {/* Name & Headline */}
             <div className="flex items-center gap-3.5">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-2 border-accent-border bg-surface-muted shadow-md sm:h-16 sm:w-16">

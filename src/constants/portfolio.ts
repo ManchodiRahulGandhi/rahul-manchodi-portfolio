@@ -252,7 +252,7 @@ export const WORKBENCH_TABS: WorkbenchTab[] = [
       "export const profile = {",
       "  role: 'System Engineer',",
       "  mobile: ['React Native CLI', 'Firebase', 'Maps'],",
-      "  web: ['React.js', 'Next.js (SSR)', 'TypeScript'],",
+      "  web: ['React.js', 'Next.js', 'TypeScript'],",
       "  state: ['Redux Toolkit', 'Apollo Client'],",
       "} as const;",
     ],
@@ -293,7 +293,7 @@ export const FOCUS_PILLARS: FocusPillar[] = [
     icon: "code",
     title: "Modern Web Interfaces",
     description:
-      "React.js & Next.js (SSR) web applications built with modular Tailwind CSS & Material UI design systems.",
+      "React.js & Next.js web applications built with modular Tailwind CSS & Material UI design systems.",
   },
   {
     icon: "gauge",
@@ -310,10 +310,10 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     icon: "globe",
     description:
       "Modern, responsive web applications with SSR, modular design systems, and strong type safety.",
-    coreSkills: ["React.js", "Next.js (SSR)", "TypeScript", "Tailwind CSS"],
+    coreSkills: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
     skills: [
       "React.js",
-      "Next.js (SSR)",
+      "Next.js",
       "TypeScript",
       "JavaScript (ES6+)",
       "HTML5",
